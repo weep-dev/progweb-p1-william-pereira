@@ -1,7 +1,10 @@
-
-import * as usuarioModel from '../models/usuarioModel.js';
+﻿import * as usuarioModel from '../models/usuarioModel.js';
 import { erro } from '../utils/erro.js';
 import * as treinoModel from '../models/treinoModel.js';
+
+function validarEmail(email) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+}
 
 export function listarUsuarios() {
     return usuarioModel.listar();
@@ -28,6 +31,10 @@ export function criarUsuario(dados) {
         throw erro(409, 'Já existe um usuário com este e-mail');
     }
 
+    if (!validarEmail(dados.email)) {
+        throw erro(400, 'Informe um e-mail válido');
+    }
+
     return usuarioModel.criar(dados);
 }
 
@@ -42,9 +49,13 @@ export function atualizarUsuario(id, dados) {
         throw erro(404, 'Usuário não encontrado');
     }
 
+    if (!validarEmail(dados.email)) {
+        throw erro(400, 'Informe um e-mail válido');
+    }
+
     const usuarioComMesmoEmail = usuarioModel.buscarPorEmail(dados.email);
 
-    if (usuarioComMesmoEmail && usuarioComMesmoEmail.id !== id) {
+    if (usuarioComMesmoEmail && usuarioComMesmoEmail.id !== Number(id)) {
         throw erro(409, 'Já existe um usuário com este e-mail');
     }
 
