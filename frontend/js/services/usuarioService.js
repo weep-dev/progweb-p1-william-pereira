@@ -13,6 +13,10 @@ function validar(dados) {
     throw new Error('Informe o e-mail do usuário.');
   }
 
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    throw new Error('Informe um e-mail válido.');
+  }
+
   return { nome, email };
 }
 

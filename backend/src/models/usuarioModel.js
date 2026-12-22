@@ -1,5 +1,4 @@
-
-import { db } from '../db.js';
+﻿import { db } from '../db.js';
 
 export function listar() {
     return db.prepare('SELECT * FROM usuarios ORDER BY id').all();
