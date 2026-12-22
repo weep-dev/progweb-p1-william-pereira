@@ -20,8 +20,8 @@ Avaliador: William Pereira de Almeida
 ## Lighthouse
 
 - Antes dos consertos: 47/100
-- Depois do conserto 1:
-- Depois do conserto 2:
+- Depois do conserto 1: 96/100
+- Depois do conserto 2: 100/100
 - Depois do conserto 3:
 
 ## Teste de teclado
