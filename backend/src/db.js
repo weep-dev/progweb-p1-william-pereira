@@ -1,8 +1,8 @@
-
-import { DatabaseSync } from 'node:sqlite';
+﻿import { DatabaseSync } from 'node:sqlite';
 
 // O banco inteiro fica armazenado em um arquivo.
 const arquivo = process.env.DB_FILE ?? 'banco.db';
+
 export const db = new DatabaseSync(arquivo);
 
 // Ativa a verificação das chaves estrangeiras.
